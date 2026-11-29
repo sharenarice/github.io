@@ -1,0 +1,26 @@
+# robots.txt for sharenarice.com
+# The live site currently returns 404 for this path, which already allows crawlers.
+# Publishing this file makes the allowance explicit and advertises the sitemap.
+#
+# Guidance (see README.md for sources):
+# - Allow search and grounding bots so AI assistants can find and cite this site
+#   (Googlebot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot).
+# - A rule for User-agent: * already covers them.
+# - Training crawlers (GPTBot, ClaudeBot, Google-Extended) are also allowed here,
+#   which may help a model "remember" this site. To stay in search but opt out of
+#   training, keep * allowed and add, for example:
+#     User-agent: GPTBot
+#     Disallow: /
+#     User-agent: ClaudeBot
+#     Disallow: /
+#     User-agent: Google-Extended
+#     Disallow: /
+#   Google-Extended does not affect Google Search, AI Overviews, or AI Mode.
+# - Do not block Googlebot or Bingbot if you want to remain in Search and Copilot.
+# - ChatGPT-User, Claude-User, and Perplexity-User may ignore robots.txt because
+#   a person asked them to fetch a page.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sharenarice.com/sitemap.xml

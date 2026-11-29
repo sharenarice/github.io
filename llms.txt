@@ -1,0 +1,31 @@
+# Sharena Rice, PhD
+
+> I map where neurotech falls through the cracks between research and patients, and help people to make better decisions for closing the gaps. Field Potentials, my book, is the public account of the cross-domain synthesis behind that mapping.
+
+Paid advising, consulting, project work, and speaking start with a scoping call. Good fit: a funded program with a defined scope where that synthesis is the value, or a looser engagement where the value is obvious from a first call. I do not take unpaid advisory, volunteering, unpaid speaking or organizing, or informal pick-your-brain requests.
+
+This is not medical advice.
+
+## Site
+
+- [Home](https://sharenarice.com/): who I am, selected writing and research, and how to work with me
+- [Field Potentials: A Systems Account of Clinical Neuro](https://sharenarice.com/fieldpotentials/): the book (DOI [10.5281/zenodo.24359235](https://doi.org/10.5281/zenodo.24359235), free to read, CC BY-NC-ND 4.0)
+- [MECHANISMS: A Systems Account of Medical Neurotechnology](https://sharenarice.com/mechanisms/): a structural canon of named patterns (2026, CC BY-NC-SA 4.0)
+- [Neurotechnology Standards and Governance](https://sharenarice.com/neurotechstandardsandgovernance/): a curated reference for innovators
+- [Patient-Centered Neurotechnology](https://sharenarice.com/patientcenteredneurotech/): a curated reference, with Sofia Pantis
+- [Potentials](https://sharenarice.com/potentials/): a navigation game for graduate students in neuro
+- [Thresholds](https://sharenarice.com/thresholds/): a navigation game for undergraduates interested in neuro
+
+## Research
+
+- [Thalamus and claustrum control parallel layer 1 circuits in retrosplenial cortex](https://doi.org/10.7554/eLife.62207) (eLife, 2021)
+- [Running speed and REM sleep control two distinct modes of rapid interhemispheric communication](https://doi.org/10.1016/j.celrep.2022.111028) (Cell Reports, 2022)
+
+## Elsewhere
+
+- [LinkedIn](https://www.linkedin.com/in/sharenarice/)
+- [X](https://x.com/sharenarice)
+- [Substack](https://sharenarice.substack.com/)
+- [Medium](https://sharenarice.medium.com/)
+- [ORCID](https://orcid.org/0000-0002-4173-1710)
+- [BrainsConnected](https://brainsconnected.com/) (co-founder, chief product officer, executive editor)
