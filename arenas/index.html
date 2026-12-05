@@ -79,18 +79,24 @@ svg:active{cursor:grabbing}
 .node circle{transition:r .2s, stroke-width .2s, filter .2s, opacity .2s}
 .node:hover circle{filter:brightness(1.15)}
 .node.selected circle{stroke-width:3}
-.node.faded{opacity:.3}
+/* Unrelated nodes dim when something is selected, but their names stay readable */
+.node.faded circle:not(.node-backing){opacity:.3}
+.node.faded text{opacity:.8}
 .node text{
   font-family:'Karla',sans-serif;
   font-weight:600;
   fill:#ffffff;
+  stroke:#0b1a14;
+  stroke-width:4px;
+  stroke-linejoin:round;
+  paint-order:stroke;
   pointer-events:none;
   text-anchor:middle;
   dominant-baseline:middle;
 }
-.node .node-label{font-size:11px}
-.node.hub .node-label{font-size:12px;font-weight:700;fill:#11241D}
-.node.large .node-label{font-size:11.5px;font-weight:600}
+.node .node-label{font-size:12.5px}
+.node.hub .node-label{font-size:12.5px;font-weight:700;fill:#11241D;stroke:none}
+.node.large .node-label{font-size:13.5px;font-weight:600}
 
 .n-self{fill:#F0C318;stroke:#F0C318}
 .n-employer{fill:#ffffff;stroke:#ffffff}
@@ -98,10 +104,11 @@ svg:active{cursor:grabbing}
 .n-publishing{fill:#1a4780;stroke:#9fc0e8}
 .n-philanthropy{fill:#E85D24;stroke:#ffb08a}
 .n-work{fill:#1a3d2e;stroke:#a8d862}
-.n-past{fill:#11241D;stroke:rgba(220,239,232,0.55);stroke-dasharray:3 2}
+.n-education{fill:#2f9e94;stroke:#9fe0d8}
+/* Past roles keep their category color, faded, with a dotted outline */
+.node.past circle:not(.node-backing){fill-opacity:.35;stroke-dasharray:4 3;stroke-width:2}
 
 .node.hub .node-label{fill:#11241D}
-.node.employer .node-label{fill:#11241D}
 .node circle{stroke-width:2}
 
 #panel{
@@ -202,8 +209,8 @@ svg:active{cursor:grabbing}
 }
 .ctrl-btn{
   background:rgba(17,36,29,0.85);
-  border:0.5px solid rgba(220,239,232,0.2);
-  color:rgba(220,239,232,0.7);
+  border:1px solid rgba(220,239,232,0.45);
+  color:#dcefe8;
   padding:.4rem .85rem;
   font-family:'Karla',sans-serif;
   font-size:.68rem;
@@ -220,8 +227,8 @@ svg:active{cursor:grabbing}
   position:absolute;
   bottom:1rem;
   right:1rem;
-  font-size:.7rem;
-  color:rgba(220,239,232,0.4);
+  font-size:.85rem;
+  color:rgba(220,239,232,0.8);
   font-style:italic;
   z-index:5;
   font-family:'Cormorant Garamond',serif;
@@ -249,6 +256,8 @@ svg:active{cursor:grabbing}
     <div class="leg"><div class="leg-dot" style="background:#1a4780;border:1px solid #9fc0e8"></div>Publishing</div>
     <div class="leg"><div class="leg-dot" style="background:#E85D24"></div>Philanthropy</div>
     <div class="leg"><div class="leg-dot" style="background:#1a3d2e;border:1px solid #a8d862"></div>Strategy work</div>
+    <div class="leg"><div class="leg-dot" style="background:#2f9e94"></div>Education</div>
+    <div class="leg"><div class="leg-dot" style="background:rgba(220,239,232,0.2);border:1.5px dashed #dcefe8"></div>Past</div>
   </div>
 </header>
 
@@ -275,15 +284,15 @@ const data = {
   nodes: [
     {id:'sharena', name:'Sharena', cat:'self', size:'hub', role:'Neuroscientist · Thinking at the Field Level · Editorial Director', notable:'Life mission: to take as much suffering as possible and invert it. Focused on medical neurotech. 14,800+ LinkedIn followers. Operating across product, publishing, and strategy layers simultaneously. Plays well with words.'},
 
-    {id:'sanmai', name:'Sanmai Technologies', cat:'past', size:'large', role:'Former Senior Quality Engineer II · First full-time hire · May 2022 to 2026', notable:'Neurotech Public Benefit Corporation working on focused ultrasound neuromodulation. Contributed to building quality management infrastructure as part of the Quality team. Two promotions. Prior titles: Research Scientist III, then Neurotechnologist and Science Communications Lead. Holds a provisional patent from this role. Worked cross-functionally across Clinical, Product, and Engineering. Trained 6 clinical research sites on the technology. Tenure complete.'},
+    {id:'sanmai', name:'Sanmai Technologies', cat:'employer', past:true, size:'large', role:'Former Senior Quality Engineer II · First full-time hire · May 2022 to 2026', notable:'Neurotech Public Benefit Corporation working on focused ultrasound neuromodulation. Contributed to building quality management infrastructure as part of the Quality team. Two promotions. Prior titles: Research Scientist III, then Neurotechnologist and Science Communications Lead. Holds a provisional patent from this role. Worked cross-functionally across Clinical, Product, and Engineering. Trained 6 clinical research sites on the technology. Tenure complete.'},
 
-    {id:'kaleida', name:'Kaleida Capital', cat:'past', size:'large', role:'Former Venture Fellow · Oct 2025 to 2026', notable:'NeuroAI investment thesis. Technical and scientific due diligence across portfolio candidates. Wrote article on foundation models, writing due diligence frameworks. Tenure complete.'},
+    {id:'kaleida', name:'Kaleida Capital', cat:'venture', past:true, size:'large', role:'Former Venture Fellow · Oct 2025 to 2026', notable:'NeuroAI investment thesis. Technical and scientific due diligence across portfolio candidates. Wrote article on foundation models, writing due diligence frameworks. Tenure complete.'},
 
     {id:'radial', name:'Radial Health', cat:'employer', size:'large', role:'Head of Neuroscience Clinical Trials & Partnerships · Since Sept 2026', notable:'Largest brain medicine clinical network in the United States. Building the research team, sponsor strategy, and department structure for trials involving neural recordings and brain stimulation.'},
 
     {id:'wellcome-leap', name:'Wellcome Leap', cat:'work', size:'large', role:'Consultant, FORM Program · Program-level advisor · Since June 2026', notable:'Advising on Foundations Of a Resilient Microbiome (FORM), a $50M program on how the gut microbiome may contribute to neurodevelopmental outcomes. Proposed methods for human analyses and mouse experiments as the first program-level advisor. Wellcome Leap is a global ARPA for health, a subsidiary of the Wellcome Trust.'},
 
-    {id:'neuradaptive', name:'Neuradaptive', cat:'past', size:'large', role:'Former Consultant · Part-time · 2025-2026', notable:'Implantable neurotech company funded by ARPA-H. Contract complete.'},
+    {id:'neuradaptive', name:'Neuradaptive', cat:'work', past:true, size:'large', role:'Former Consultant · Part-time · 2025-2026', notable:'Implantable neurotech company funded by ARPA-H. Contract complete.'},
 
     {id:'neurotech-reports', name:'Neurotech Reports', cat:'publishing', size:'large', role:'Contributing Editor · Since 2022', notable:'30+ published articles via Neurotech Reports/BioElectRx Business Report on medical neurotechnology, bioelectronic medicine, and commercialization. Interview-based reporting on companies and research leaders across the field.'},
 
@@ -293,11 +302,11 @@ const data = {
 
     {id:'foresight', name:'Foresight Institute', cat:'philanthropy', size:'medium', role:'Grant Advisor · Since 2024', notable:'Evaluating neurotechnology research and company proposals for scientific merit, structural viability, and long-term impact alignment with Foresight.'},
 
-    {id:'valence', name:'Valence AI', cat:'past', size:'small', role:'Scientific Advisor · 2021-2023', notable: 'Super early advisor to emotion AI company. Has since raised $5M.'},
+    {id:'valence', name:'Valence AI', cat:'work', past:true, size:'small', role:'Scientific Advisor · 2021-2023', notable: 'Super early advisor to emotion AI company. Has since raised $5M.'},
 
-    {id:'multiple', name:'Multiple Accelerator', cat:'past', size:'small', role:'Lead Mentor · 2023', notable: 'Evaluated applications to the accelerator. Mentored PigPug (now MindMuscle).'},
+    {id:'multiple', name:'Multiple Accelerator', cat:'venture', past:true, size:'small', role:'Lead Mentor · 2023', notable: 'Evaluated applications to the accelerator. Mentored PigPug (now MindMuscle).'},
 
-    {id:'momental', name:'Momental Foundation', cat:'past', size:'small', role:'Selection Committee', notable: 'Evaluated applications for unfettered funding fellowships for postdocs and senior PhD students to do humanitarian projects with hardware and life science startups.'},
+    {id:'momental', name:'Momental Foundation', cat:'philanthropy', past:true, size:'small', role:'Selection Committee', notable: 'Evaluated applications for unfettered funding fellowships for postdocs and senior PhD students to do humanitarian projects with hardware and life science startups.'},
     
     {id:'mechanisms', name:'MECHANISMS', cat:'self', size:'large', role:'Structural canon · Published 4/5/2026', notable:'120-page, five-volume structural diagnostic of medical neurotechnology. 55 named failure patterns. CC BY-NC-SA 4.0. Hosted at sharenarice.com.'},
 
@@ -305,23 +314,23 @@ const data = {
 
     {id:'brainmind', name:'BrainMind', cat:'philanthropy', size:'medium', role:'Member · Since 2023', notable:'Invitation-only community of neurotech investors, founders, and researchers. BrainMind has provided substantial support to Sanmai.'},
 
-    {id:'sxsw', name:'SXSW', cat:'past', size:'small', role:'Advisory Board · Former · 2022-2025', notable:'Medtech and psychedelic programming advisory. Former role. Tenure complete.'},
+    {id:'sxsw', name:'SXSW', cat:'work', past:true, size:'small', role:'Advisory Board · Former · 2022-2025', notable:'Medtech and psychedelic programming advisory. Former role. Tenure complete.'},
 
-    {id:'clu-dorfman', name:'CLU Dorfman Center', cat:'past', size:'small', role:'Advisory Council · Former', notable:'Steven Dorfman Center for Innovation and Entrepreneurship at California Lutheran University. Former advisory role supporting undergraduate innovation and entrepreneurship programming at one of my alma maters.'},
+    {id:'clu-dorfman', name:'CLU Dorfman Center', cat:'work', past:true, size:'small', role:'Advisory Council · Former', notable:'Steven Dorfman Center for Innovation and Entrepreneurship at California Lutheran University. Former advisory role supporting undergraduate innovation and entrepreneurship programming at one of my alma maters.'},
 
-    {id:'nobody-studios', name:'Nobody Studios', cat:'past', size:'small', role:'Former role · Venture studio', notable:'Venture studio. Former engagement. Tenure complete.'},
+    {id:'nobody-studios', name:'Nobody Studios', cat:'venture', past:true, size:'small', role:'Former role · Venture studio', notable:'Venture studio. Former engagement. Tenure complete.'},
 
-    {id:'holo-art', name:'Holo Art', cat:'past', size:'small', role:'Former involvement', notable:'Sent my art to space. Former involvement, not currently active.'},
+    {id:'holo-art', name:'Holo Art', cat:'self', past:true, size:'small', role:'Former involvement', notable:'Sent my art to space. Former involvement, not currently active.'},
 
-    {id:'corundum', name:'Corundum Neuroscience', cat:'past', size:'small', role:'Contributing writer and moderator · Former', notable:'Wrote 3 articles for Corundum Neuroscience and moderated a panel during SXSW. Neurotech venture content and community. Former engagement.'},
+    {id:'corundum', name:'Corundum Neuroscience', cat:'publishing', past:true, size:'small', role:'Contributing writer and moderator · Former', notable:'Wrote 3 articles for Corundum Neuroscience and moderated a panel during SXSW. Neurotech venture content and community. Former engagement.'},
 
-    {id:'hawke', name:'Hawke Ventures', cat:'past', size:'small', role:'Fellow · Former · Brief engagement', notable:'Very light venture fellowship over a few months with a marketing tech firm. People in charge just happened to be UMich alums. Go Blue!'},
+    {id:'hawke', name:'Hawke Ventures', cat:'venture', past:true, size:'small', role:'Fellow · Former · Brief engagement', notable:'Very light venture fellowship over a few months with a marketing tech firm. People in charge just happened to be UMich alums. Go Blue!'},
 
-    {id:'intvo', name:'Intvo', cat:'past', size:'medium', role:'Co-Founder / CSO · 2019-2021', notable:'Automotive software startup predicting pedestrian behavior. U.S. Provisional Patent on modular human behavior prediction. $237K in funding. Contracts with Volvo Cars, Denso, AEye. Returned all capital to investors.'},
+    {id:'intvo', name:'Intvo', cat:'venture', past:true, size:'medium', role:'Co-Founder / CSO · 2019-2021', notable:'Automotive software startup predicting pedestrian behavior. U.S. Provisional Patent on modular human behavior prediction. $237K in funding. Contracts with Volvo Cars, Denso, AEye. Returned all capital to investors.'},
 
-    {id:'umich', name:'University of Michigan', cat:'past', size:'medium', role:'PhD Neuroscience · 2015-2021', notable:'Dissertation lab of Dr. Omar Ahmed. Novel interhemispheric oscillation characterized in Cell Reports (2022). T32 Training Grant. Rackham Merit Fellowship. Return visits as invited speaker: August 2025, April 2026.'},
+    {id:'umich', name:'University of Michigan', cat:'education', past:true, size:'medium', role:'PhD Neuroscience · 2015-2021', notable:'Dissertation lab of Dr. Omar Ahmed. Novel interhemispheric oscillation characterized in Cell Reports (2022). T32 Training Grant. Rackham Merit Fellowship. Return visits as invited speaker: August 2025, April 2026.'},
 
-    {id:'clu', name:'California Lutheran University', cat:'past', size:'small', role:'BA Biochemistry and Molecular Biology · 2011-2015', notable:'Graduated with Highest Honors. Inaugural University Honors Program President. William Rosser Leadership Award (highest leadership award), 2015. Outstanding Young Alumni, 2023.'}
+    {id:'clu', name:'California Lutheran University', cat:'education', past:true, size:'small', role:'BA Biochemistry and Molecular Biology · 2011-2015', notable:'Graduated with Highest Honors. Inaugural University Honors Program President. William Rosser Leadership Award (highest leadership award), 2015. Outstanding Young Alumni, 2023.'}
   ],
   links: [
     {source:'sharena',target:'sanmai',strength:'strong'},
@@ -394,7 +403,7 @@ const simulation = d3.forceSimulation(data.nodes)
   }))
   .force('charge', d3.forceManyBody().strength(d => d.cat === 'self' && d.size === 'hub' ? -1600 : -650))
   .force('center', d3.forceCenter(width/2, height/2))
-  .force('collide', d3.forceCollide().radius(d => nodeRadius(d.size, d.cat) + 14));
+  .force('collide', d3.forceCollide().radius(d => nodeRadius(d.size, d.cat) + 30));
 
 const link = g.append('g')
   .attr('class','links')
@@ -412,42 +421,49 @@ const node = g.append('g')
   .selectAll('g')
   .data(data.nodes)
   .enter().append('g')
-  .attr('class', d => `node ${d.cat === 'self' && d.size === 'hub' ? 'hub' : ''} ${d.size === 'large' ? 'large' : ''} ${d.cat === 'employer' ? 'employer' : ''}`)
+  .attr('class', d => `node ${d.cat === 'self' && d.size === 'hub' ? 'hub' : ''} ${d.size === 'large' ? 'large' : ''} ${d.cat === 'employer' ? 'employer' : ''} ${d.past ? 'past' : ''}`)
   .call(d3.drag()
     .on('start', dragstart)
     .on('drag', dragged)
     .on('end', dragend));
+
+// Solid backing disc so link lines never show through faded or past circles
+node.append('circle')
+  .attr('class','node-backing')
+  .attr('r', d => nodeRadius(d.size, d.cat))
+  .attr('fill', '#11241D')
+  .attr('stroke', 'none');
 
 node.append('circle')
   .attr('class', d => `n-${d.cat}`)
   .attr('r', d => nodeRadius(d.size, d.cat))
   .attr('stroke-width', 1.5);
 
+// Labels: the hub keeps its name inside the yellow circle. Every other node
+// gets its full name below the circle, in white with a dark outline, so the
+// text always sits on the dark background and never straddles a circle edge.
 node.each(function(d){
   const n = d3.select(this);
-  const words = d.name.split(' ');
+  const isHub = d.cat === 'self' && d.size === 'hub';
   const lines = [];
 
-  if(d.cat === 'self' && d.size === 'hub'){
+  if(isHub){
     lines.push('Sharena');
     lines.push('Rice, PhD');
-  } else if(d.size === 'large' || d.size === 'medium'){
-    let line1 = '', line2 = '';
-    for(const w of words){
-      if((line1 + ' ' + w).trim().length <= 13 && !line2){
-        line1 = (line1 + ' ' + w).trim();
-      } else {
-        line2 = (line2 + ' ' + w).trim();
-      }
-    }
-    if(line2){ lines.push(line1); lines.push(line2); }
-    else lines.push(line1);
   } else {
-    lines.push(d.name.length > 14 ? d.name.slice(0,13)+'…' : d.name);
+    // Wrap the full name at about 16 characters per line, no truncation.
+    let current = '';
+    for(const w of d.name.split(' ')){
+      const next = (current + ' ' + w).trim();
+      if(next.length > 16 && current){ lines.push(current); current = w; }
+      else current = next;
+    }
+    if(current) lines.push(current);
   }
 
-  const lineHeight = d.cat === 'self' && d.size === 'hub' ? 15 : 13;
-  const startY = -(lines.length - 1) * lineHeight / 2;
+  const lineHeight = isHub ? 15 : 14;
+  const r = nodeRadius(d.size, d.cat);
+  const startY = isHub ? -(lines.length - 1) * lineHeight / 2 : r + 13;
 
   lines.forEach((l, i) => {
     n.append('text')
@@ -514,7 +530,7 @@ function showDetail(d, connectedIds){
     publishing:'Publishing',
     philanthropy:'Philanthropy',
     work:'Strategy engagement',
-    past:'Past · Formative'
+    education:'Education'
   };
 
   const detail = document.getElementById('detail');
@@ -523,7 +539,7 @@ function showDetail(d, connectedIds){
   detail.style.display = 'flex';
 
   detail.innerHTML = `
-    <div class="detail-category">${catLabels[d.cat] || d.cat}</div>
+    <div class="detail-category">${catLabels[d.cat] || d.cat}${d.past ? ' · Past' : ''}</div>
     <div class="detail-name">${d.name}</div>
     <div class="detail-role">${d.role}</div>
     <div class="detail-notable">${d.notable}</div>
